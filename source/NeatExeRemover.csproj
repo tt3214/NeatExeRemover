@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NeatExeRemover</AssemblyName>
+    <RootNamespace>NeatExeRemover</RootNamespace>
+    <Version>1.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>NeatExe Remover</Product>
+    <Description>Finds what the portable NeatExe tools left on this PC and removes the items you choose.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions" />
+    <!-- The list of released NeatExe programs (file name, size, SHA-256) is taken from releases/ at build time,
+         so rebuild this tool after any other tool is released. The remover itself is left out. -->
+    <EmbeddedResource Include="..\..\..\releases\*\v*\release.json" Exclude="..\..\..\releases\neatexe-remover\v*\release.json"
+                      LogicalName="release/%(RecursiveDir)release.json" />
+  </ItemGroup>
+  <Import Project="..\shared\Utility.props" />
+</Project>

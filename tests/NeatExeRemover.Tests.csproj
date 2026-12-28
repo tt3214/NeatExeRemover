@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Dependency-free tests. Everything runs against a throw-away tree in the temp folder, the registry key
+    HKCU\Software\WUH_TEST_Remover and the task folder \WUH_TEST_Remover, all removed afterwards.
+      dotnet run -c Release                 (moves a few tiny test files to the Recycle Bin)
+      add the live switch (two dashes)      (only SCANS the real locations, never removes)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>NeatExeRemover.Tests</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions" />
+    <Compile Include="..\source\Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="..\source\Sys\*.cs" Link="Sys\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\..\releases\*\v*\release.json" Exclude="..\..\..\releases\neatexe-remover\v*\release.json"
+                      LogicalName="release/%(RecursiveDir)release.json" />
+  </ItemGroup>
+</Project>
