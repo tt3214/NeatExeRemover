@@ -16,10 +16,12 @@ namespace WUH.Shared
         private readonly ProgressBar _progress;
         private StatusKind _kind = StatusKind.Info;
 
-        public StatusPanel(Theme theme, int width, float scale)
+        /// <param name="scale">Factor applied to layout sizes (1 when the window autoscales).</param>
+        /// <param name="paintScale">Factor for custom painting; defaults to <paramref name="scale"/>.</param>
+        public StatusPanel(Theme theme, int width, float scale, float paintScale = 0)
         {
             _theme = theme;
-            _accentWidth = (int)(4 * scale);
+            _accentWidth = (int)(4 * (paintScale > 0 ? paintScale : scale));
             int S(int px) => (int)(px * scale);
 
             ColumnCount = 1;
@@ -37,7 +39,7 @@ namespace WUH.Shared
                 AutoSize = true,
                 MaximumSize = new Size(textWidth, 0),
                 Margin = Padding.Empty,
-                Font = new Font("Segoe UI", 9.75f),
+                Font = new Font("Segoe UI Semibold", 12f),
                 UseMnemonic = false, // network names may contain '&'
             };
             _detail = new Label
@@ -45,7 +47,8 @@ namespace WUH.Shared
                 AutoSize = true,
                 MaximumSize = new Size(textWidth, 0),
                 Margin = new Padding(0, S(4), 0, 0),
-                Font = new Font("Segoe UI", 8.25f),
+                Font = new Font("Segoe UI", 9f),
+                UseMnemonic = false,
                 ForeColor = theme.MutedText,
                 Visible = false,
             };
@@ -71,13 +74,14 @@ namespace WUH.Shared
         {
             _kind = kind;
             BackColor = _theme.StatusBackground(kind);
-            _message.ForeColor = _theme.IsDark ? _theme.Text : _theme.StatusForeground(kind);
+            _message.ForeColor = _theme.Text;
             _message.Text = Prefix(kind) + message;
             _detail.Text = detail ?? "";
             _detail.Visible = !string.IsNullOrEmpty(detail);
             _progress.Visible = kind == StatusKind.Progress;
             AccessibleDescription = message;
             Invalidate();
+            if (IsHandleCreated) AccessibilityNotifyClients(AccessibleEvents.DescriptionChange, -1);
         }
 
         /// <summary>Changes only the small detail line (for example a countdown).</summary>
@@ -85,6 +89,14 @@ namespace WUH.Shared
         {
             _detail.Text = detail ?? "";
             _detail.Visible = !string.IsNullOrEmpty(detail);
+        }
+
+        /// <summary>Lets the panel follow the width of a resizable window.</summary>
+        public void Stretch()
+        {
+            MinimumSize = new Size(Width, 0);
+            MaximumSize = Size.Empty;
+            Anchor = AnchorStyles.Left | AnchorStyles.Right;
         }
 
         private static string Prefix(StatusKind kind)

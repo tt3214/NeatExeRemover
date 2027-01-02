@@ -8,6 +8,9 @@ namespace WUH.Shared
     {
         private readonly Theme _theme;
 
+        /// <summary>One centred sentence shown while the list has no rows.</summary>
+        public string EmptyText { get; set; }
+
         public ThemedListView(Theme theme)
         {
             _theme = theme;
@@ -29,12 +32,22 @@ namespace WUH.Shared
                 e.Graphics.FillRectangle(bg, e.Bounds);
             using (var line = new Pen(_theme.Border))
                 e.Graphics.DrawLine(line, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
-            var font = new Font(Font, FontStyle.Bold);
-            TextRenderer.DrawText(e.Graphics, e.Header.Text, font, Rectangle.Inflate(e.Bounds, -6, 0), _theme.Text,
-                TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+            using (var font = new Font("Segoe UI Semibold", Font.SizeInPoints))
+                TextRenderer.DrawText(e.Graphics, e.Header.Text, font, Rectangle.Inflate(e.Bounds, -6, 0), _theme.Text,
+                    TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
         }
 
         protected override void OnDrawItem(DrawListViewItemEventArgs e) { }
+
+        protected override void WndProc(ref Message m)
+        {
+            base.WndProc(ref m);
+            const int WmPaint = 0x000F;
+            if (m.Msg != WmPaint || Items.Count > 0 || string.IsNullOrEmpty(EmptyText)) return;
+            using (var g = Graphics.FromHwnd(Handle))
+                TextRenderer.DrawText(g, EmptyText, Font, ClientRectangle, _theme.MutedText,
+                    TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.WordBreak | TextFormatFlags.NoPrefix);
+        }
 
         /// <summary>The last column always fills the remaining width, so no unthemed header area shows.</summary>
         public void FillLastColumn()
@@ -59,6 +72,8 @@ namespace WUH.Shared
             var selected = e.Item.Selected;
             using (var bg = new SolidBrush(selected ? _theme.Primary : _theme.InputBackground))
                 e.Graphics.FillRectangle(bg, e.Bounds);
+            using (var line = new Pen(selected ? _theme.Primary : _theme.Border))
+                e.Graphics.DrawLine(line, e.Bounds.Left, e.Bounds.Bottom - 1, e.Bounds.Right, e.Bounds.Bottom - 1);
             var color = selected ? _theme.OnPrimary : (e.ColumnIndex == 0 ? _theme.Text : _theme.MutedText);
             TextRenderer.DrawText(e.Graphics, e.SubItem.Text, Font, Rectangle.Inflate(e.Bounds, -6, 0), color,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);

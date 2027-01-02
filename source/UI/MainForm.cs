@@ -32,7 +32,7 @@ namespace NeatExeRemover.UI
         private ScanResult _result;
         private bool _busy, _updating;
 
-        public MainForm() : base(AppName, "Find what NeatExe tools left on this PC and remove what you choose.", 780)
+        public MainForm() : base(AppName, "Find what NeatExe tools left on this PC and remove what you choose.", 780, true, true)
         {
             _scan = PrimaryButton("Scan", 120);
             _cancel = SecondaryButton("Cancel", 90);
@@ -72,10 +72,10 @@ namespace NeatExeRemover.UI
             };
             Root.Controls.Add(_detail);
 
-            _remove = PrimaryButton("Remove selected...", 180);
+            _remove = DangerButton("Remove selected...", 180);
             var close = SecondaryButton("Close");
             _manual = SecondaryButton("What removal can't undo", 200);
-            Root.Controls.Add(ButtonRow(close, _remove, _manual));
+            Root.Controls.Add(ActionRow(new[] { _manual }, close, _remove));
             Root.Controls.Add(FooterLabel("Version " + Version + "  ·  Files and folders go to the Recycle Bin. Nothing is sent over the internet. " +
                                           "When you are finished, delete NeatExeRemover.exe yourself."));
 
@@ -98,6 +98,7 @@ namespace NeatExeRemover.UI
             AcceptButton = _scan;
             CancelButton = close;
             UpdateButtons();
+            FinishLayout(_list, true);
         }
 
         protected override void OnShown(EventArgs e)
@@ -119,7 +120,7 @@ namespace NeatExeRemover.UI
         {
             if (!_list.IsHandleCreated || _list.Columns.Count < 3) return;
             var width = _list.ClientSize.Width - _list.Columns[1].Width - _list.Columns[2].Width - 1;
-            if (width > S(80) && _list.Columns[0].Width != width) _list.Columns[0].Width = width;
+            if (width > Px(80) && _list.Columns[0].Width != width) _list.Columns[0].Width = width;
         }
 
         private void ChooseFolder()

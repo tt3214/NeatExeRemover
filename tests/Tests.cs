@@ -113,6 +113,7 @@ namespace NeatExeRemover.Tests
             Check(releases.Count >= 50, "release list is embedded (" + releases.Count + ")");
             Check(releases.All.All(x => x.Sha256.Length == 64 && x.Size > 0 && x.File.EndsWith(".exe")), "release entries are complete");
             Check(releases.All.All(x => x.Id != "neatexe-remover"), "own releases are left out");
+            Check(releases.All.Count(x => x.Id == "disk-health") >= 2 && releases.Find("1b5011f7c839319c19a965860c7ad94c2a4a8dbf070bdf64748f66f7e147d218") != null, "earlier releases are still recognised");
 
             // Every released exe on disk must be recognised, so a stale release.json fails the build.
             var dir = AppDomain.CurrentDomain.BaseDirectory;

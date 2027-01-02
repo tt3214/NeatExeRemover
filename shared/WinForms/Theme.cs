@@ -15,7 +15,7 @@ namespace WUH.Shared
     }
 
     /// <summary>
-    /// Colour tokens from the Windows Utility Hub design system (docs/DESIGN_SYSTEM.md).
+    /// Colour tokens of the NeatExe "Verified" design (docs/design/apps/APP_DESIGN.md).
     /// The same values are used by the website so the apps and the site look like one family.
     /// </summary>
     public sealed class Theme
@@ -30,6 +30,11 @@ namespace WUH.Shared
         public Color Primary { get; private set; }
         public Color PrimaryHover { get; private set; }
         public Color OnPrimary { get; private set; }
+        public Color ControlBorder { get; private set; }     // inputs and secondary buttons (3:1)
+        public Color PrimaryPressed { get; private set; }
+        public Color Fold { get; private set; }              // folded corner on the primary button only
+        public Color Link { get; private set; }              // links and focus ring
+        public Color Soft { get; private set; }              // hover fill for secondary buttons and rows
 
         public Color Success { get; private set; }
         public Color Warning { get; private set; }
@@ -44,44 +49,54 @@ namespace WUH.Shared
         {
             IsDark = false,
             Background = Hex("#FFFFFF"),
-            Surface = Hex("#F4F6F9"),
-            Text = Hex("#111827"),
-            MutedText = Hex("#4B5563"),
-            Border = Hex("#D1D5DB"),
+            Surface = Hex("#F4F7F7"),
+            Text = Hex("#112022"),
+            MutedText = Hex("#48585B"),
+            Border = Hex("#DAE2E3"),
+            ControlBorder = Hex("#7F8E91"),
             InputBackground = Hex("#FFFFFF"),
-            Primary = Hex("#2563EB"),
-            PrimaryHover = Hex("#1D4ED8"),
+            Primary = Hex("#0B6670"),
+            PrimaryHover = Hex("#09555E"),
+            PrimaryPressed = Hex("#07464D"),
             OnPrimary = Hex("#FFFFFF"),
-            Success = Hex("#15803D"),
-            Warning = Hex("#B45309"),
-            Error = Hex("#B91C1C"),
-            Info = Hex("#1D4ED8"),
-            SuccessBackground = Hex("#ECFDF3"),
-            WarningBackground = Hex("#FFFBEB"),
-            ErrorBackground = Hex("#FEF2F2"),
-            InfoBackground = Hex("#EFF6FF"),
+            Fold = Hex("#8FDCD3"),
+            Link = Hex("#0A5F69"),
+            Soft = Hex("#E3F1F1"),
+            Success = Hex("#2F6D1A"),
+            Warning = Hex("#8A4308"),
+            Error = Hex("#B3261E"),
+            Info = Hex("#0A5F69"),
+            SuccessBackground = Hex("#EEF6EA"),
+            WarningBackground = Hex("#FFF7E6"),
+            ErrorBackground = Hex("#FDEFEE"),
+            InfoBackground = Hex("#E3F1F1"),
         };
 
         public static readonly Theme Dark = new Theme
         {
             IsDark = true,
-            Background = Hex("#1B1D22"),
-            Surface = Hex("#24272E"),
-            Text = Hex("#F3F4F6"),
-            MutedText = Hex("#A1A7B3"),
-            Border = Hex("#3A3F4B"),
-            InputBackground = Hex("#2A2E36"),
-            Primary = Hex("#3B82F6"),
-            PrimaryHover = Hex("#60A5FA"),
-            OnPrimary = Hex("#FFFFFF"),
-            Success = Hex("#4ADE80"),
+            Background = Hex("#171E20"),
+            Surface = Hex("#101516"),
+            Text = Hex("#E9F0F0"),
+            MutedText = Hex("#A3B1B3"),
+            Border = Hex("#2A3436"),
+            ControlBorder = Hex("#6B7A7D"),
+            InputBackground = Hex("#101516"),
+            Primary = Hex("#72D0CA"),
+            PrimaryHover = Hex("#92DDD8"),
+            PrimaryPressed = Hex("#5BBDB7"),
+            OnPrimary = Hex("#052A2D"),
+            Fold = Hex("#1C767C"),
+            Link = Hex("#72D0CA"),
+            Soft = Hex("#10292C"),
+            Success = Hex("#8FD66A"),
             Warning = Hex("#FBBF24"),
             Error = Hex("#F87171"),
-            Info = Hex("#93C5FD"),
-            SuccessBackground = Hex("#12291D"),
-            WarningBackground = Hex("#2B2210"),
-            ErrorBackground = Hex("#2E1618"),
-            InfoBackground = Hex("#172338"),
+            Info = Hex("#72D0CA"),
+            SuccessBackground = Hex("#17260F"),
+            WarningBackground = Hex("#2A2210"),
+            ErrorBackground = Hex("#2C1516"),
+            InfoBackground = Hex("#10292C"),
         };
 
         /// <summary>

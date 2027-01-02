@@ -2,8 +2,8 @@
   <PropertyGroup>
     <AssemblyName>NeatExeRemover</AssemblyName>
     <RootNamespace>NeatExeRemover</RootNamespace>
-    <Version>1.0.0</Version>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.1.0</Version>
+    <FileVersion>1.1.0.0</FileVersion>
     <Product>NeatExe Remover</Product>
     <Description>Finds what the portable NeatExe tools left on this PC and removes the items you choose.</Description>
   </PropertyGroup>
